@@ -1,0 +1,13 @@
+# Local reference HTML dump (contains personal data & sesskey)
+Home _ frontpage.html
+
+# Build artifacts
+dist/
+*.xpi
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

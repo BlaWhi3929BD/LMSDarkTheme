@@ -1,0 +1,208 @@
+/* ==========================================================================
+   AITU LMS Dark Theme — Perceptual OKLCH Design Tokens & Transitions
+   Targets: lms.astanait.edu.kz (Moodle 5 Classic + Bootstrap 5.3.3)
+   ========================================================================== */
+
+:root[data-aitu-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---- Midnight Slate (Default balanced natural dark palette) ---- */
+  --aitu-bg-canvas: oklch(16.8% 0.012 256);      /* ~#0e1116 */
+  --aitu-bg-recessed: oklch(18.6% 0.013 255);    /* ~#12161d */
+  --aitu-bg-surface: oklch(20.8% 0.014 255);     /* ~#161b23 */
+  --aitu-bg-elevated: oklch(24.4% 0.015 254);    /* ~#1d232e */
+  --aitu-bg-hover: oklch(28.0% 0.017 253);       /* ~#242c39 */
+  --aitu-bg-active: oklch(31.8% 0.020 251);      /* ~#2d3748 */
+  --aitu-bg-footer: oklch(14.0% 0.010 256);      /* ~#090c10 */
+  --aitu-bg-navbar: color-mix(in oklch, var(--aitu-bg-surface) 88%, transparent);
+
+  /* ---- Typography Hierarchy (WCAG AA/AAA, zero harsh halation) ---- */
+  --aitu-fg-emphasis: oklch(96.0% 0.005 250);    /* ~#f1f4f9 */
+  --aitu-fg-primary: oklch(90.8% 0.008 250);     /* ~#dfe4ec */
+  --aitu-fg-secondary: oklch(72.5% 0.014 252);   /* ~#9fa8b7 */
+  --aitu-fg-muted: oklch(58.5% 0.014 252);       /* ~#778192 */
+
+  /* ---- AITU Brand Azure-Cyan Accent ---- */
+  --aitu-accent: oklch(73.0% 0.132 232);         /* ~#4eaee8 */
+  --aitu-accent-hover: oklch(80.0% 0.120 230);   /* ~#78c5f4 */
+  --aitu-accent-solid: oklch(56.5% 0.145 236);   /* ~#187bc0 */
+  --aitu-accent-solid-hover: oklch(62.0% 0.142 234);
+  --aitu-accent-subtle: oklch(26.5% 0.044 236);  /* ~#142a3d */
+  --aitu-accent-border: oklch(40.0% 0.080 235);  /* ~#214e73 */
+  --aitu-focus-ring: oklch(73.0% 0.132 232 / 0.42);
+
+  /* ---- Translucent Hairline Borders ---- */
+  --aitu-border-subtle: oklch(100% 0 0 / 0.08);
+  --aitu-border-default: oklch(100% 0 0 / 0.125);
+  --aitu-border-strong: oklch(100% 0 0 / 0.21);
+
+  /* ---- Semantic Tokens (Desaturated & Luminous for Dark Surfaces) ---- */
+  --aitu-success-fg: oklch(77.5% 0.130 150);
+  --aitu-success-bg: oklch(24.0% 0.045 150);
+  --aitu-success-border: oklch(39.0% 0.075 150);
+
+  --aitu-info-fg: oklch(77.5% 0.112 212);
+  --aitu-info-bg: oklch(24.0% 0.042 215);
+  --aitu-info-border: oklch(39.0% 0.070 214);
+
+  --aitu-warning-fg: oklch(83.5% 0.125 82);
+  --aitu-warning-bg: oklch(26.0% 0.045 80);
+  --aitu-warning-border: oklch(43.0% 0.082 80);
+
+  --aitu-danger-fg: oklch(73.5% 0.148 22);
+  --aitu-danger-bg: oklch(24.0% 0.052 22);
+  --aitu-danger-border: oklch(41.0% 0.095 22);
+
+  /* ---- Elevation Shadows ---- */
+  --aitu-shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.35);
+  --aitu-shadow-md: 0 6px 20px oklch(0% 0 0 / 0.42), 0 0 0 1px var(--aitu-border-subtle);
+  --aitu-shadow-lg: 0 16px 40px oklch(0% 0 0 / 0.56), 0 0 0 1px var(--aitu-border-default);
+
+  /* ---- Bootstrap 5.3 CSS Variable Bridge ---- */
+  --bs-body-bg: var(--aitu-bg-canvas);
+  --bs-body-bg-rgb: 14, 17, 22;
+  --bs-body-color: var(--aitu-fg-primary);
+  --bs-body-color-rgb: 223, 228, 236;
+  --bs-emphasis-color: var(--aitu-fg-emphasis);
+  --bs-emphasis-color-rgb: 241, 244, 249;
+  --bs-heading-color: var(--aitu-fg-emphasis);
+
+  --bs-secondary-color: var(--aitu-fg-secondary);
+  --bs-secondary-color-rgb: 159, 168, 183;
+  --bs-secondary-bg: var(--aitu-bg-elevated);
+  --bs-secondary-bg-rgb: 29, 35, 46;
+
+  --bs-tertiary-color: var(--aitu-fg-muted);
+  --bs-tertiary-color-rgb: 119, 129, 146;
+  --bs-tertiary-bg: var(--aitu-bg-surface);
+  --bs-tertiary-bg-rgb: 22, 27, 35;
+
+  --bs-link-color: var(--aitu-accent);
+  --bs-link-color-rgb: 78, 174, 232;
+  --bs-link-hover-color: var(--aitu-accent-hover);
+  --bs-link-hover-color-rgb: 120, 197, 244;
+
+  --bs-primary: var(--aitu-accent-solid);
+  --bs-primary-rgb: 24, 123, 192;
+  --bs-primary-text-emphasis: var(--aitu-accent);
+  --bs-primary-bg-subtle: var(--aitu-accent-subtle);
+  --bs-primary-border-subtle: var(--aitu-accent-border);
+
+  --bs-secondary-text-emphasis: var(--aitu-fg-primary);
+  --bs-secondary-bg-subtle: var(--aitu-bg-elevated);
+  --bs-secondary-border-subtle: var(--aitu-border-default);
+
+  --bs-success-text-emphasis: var(--aitu-success-fg);
+  --bs-success-bg-subtle: var(--aitu-success-bg);
+  --bs-success-border-subtle: var(--aitu-success-border);
+
+  --bs-info-text-emphasis: var(--aitu-info-fg);
+  --bs-info-bg-subtle: var(--aitu-info-bg);
+  --bs-info-border-subtle: var(--aitu-info-border);
+
+  --bs-warning-text-emphasis: var(--aitu-warning-fg);
+  --bs-warning-bg-subtle: var(--aitu-warning-bg);
+  --bs-warning-border-subtle: var(--aitu-warning-border);
+
+  --bs-danger-text-emphasis: var(--aitu-danger-fg);
+  --bs-danger-bg-subtle: var(--aitu-danger-bg);
+  --bs-danger-border-subtle: var(--aitu-danger-border);
+
+  --bs-light-text-emphasis: var(--aitu-fg-emphasis);
+  --bs-light-bg-subtle: var(--aitu-bg-elevated);
+  --bs-light-border-subtle: var(--aitu-border-default);
+
+  --bs-dark-text-emphasis: var(--aitu-fg-primary);
+  --bs-dark-bg-subtle: var(--aitu-bg-recessed);
+  --bs-dark-border-subtle: var(--aitu-border-subtle);
+
+  --bs-border-color: var(--aitu-border-default);
+  --bs-border-color-translucent: var(--aitu-border-default);
+
+  --bs-code-color: oklch(78.0% 0.135 345);
+  --bs-highlight-color: var(--aitu-fg-emphasis);
+  --bs-highlight-bg: oklch(34.0% 0.085 82);
+
+  --bs-focus-ring-color: var(--aitu-focus-ring);
+  --bs-box-shadow-sm: var(--aitu-shadow-sm);
+  --bs-box-shadow: var(--aitu-shadow-md);
+  --bs-box-shadow-lg: var(--aitu-shadow-lg);
+
+  --bs-form-valid-color: var(--aitu-success-fg);
+  --bs-form-valid-border-color: var(--aitu-success-border);
+  --bs-form-invalid-color: var(--aitu-danger-fg);
+  --bs-form-invalid-border-color: var(--aitu-danger-border);
+}
+
+/* ---- Obsidian OLED Preset (Ultra-deep dark for OLED & pitch-dark rooms) ---- */
+:root[data-aitu-theme="dark"][data-aitu-palette="oled"] {
+  --aitu-bg-canvas: oklch(10.0% 0.006 256);      /* ~#050608 */
+  --aitu-bg-recessed: oklch(12.2% 0.007 255);    /* ~#080a0e */
+  --aitu-bg-surface: oklch(15.2% 0.009 255);     /* ~#0d1016 */
+  --aitu-bg-elevated: oklch(19.4% 0.012 254);    /* ~#141922 */
+  --aitu-bg-hover: oklch(23.6% 0.015 253);       /* ~#1c2330 */
+  --aitu-bg-active: oklch(27.8% 0.019 251);      /* ~#242d3d */
+  --aitu-bg-footer: oklch(7.8% 0.004 256);       /* ~#030406 */
+  --aitu-bg-navbar: color-mix(in oklch, var(--aitu-bg-surface) 86%, transparent);
+  --bs-body-bg-rgb: 5, 6, 8;
+  --bs-secondary-bg-rgb: 20, 25, 34;
+  --bs-tertiary-bg-rgb: 13, 16, 22;
+}
+
+/* ---- Warm Graphite Preset (Low blue light, cozy reading tone) ---- */
+:root[data-aitu-theme="dark"][data-aitu-palette="warm"] {
+  --aitu-bg-canvas: oklch(17.2% 0.006 68);       /* ~#131210 */
+  --aitu-bg-recessed: oklch(19.0% 0.006 68);     /* ~#171614 */
+  --aitu-bg-surface: oklch(21.4% 0.007 68);      /* ~#1c1a18 */
+  --aitu-bg-elevated: oklch(25.0% 0.008 68);     /* ~#24221f */
+  --aitu-bg-hover: oklch(28.6% 0.010 66);        /* ~#2c2a26 */
+  --aitu-bg-active: oklch(32.2% 0.012 65);       /* ~#35322d */
+  --aitu-bg-footer: oklch(14.4% 0.005 68);       /* ~#0d0c0b */
+  --aitu-bg-navbar: color-mix(in oklch, var(--aitu-bg-surface) 88%, transparent);
+  --aitu-fg-emphasis: oklch(95.5% 0.008 78);
+  --aitu-fg-primary: oklch(90.0% 0.010 78);
+  --aitu-fg-secondary: oklch(72.5% 0.012 74);
+  --aitu-fg-muted: oklch(58.0% 0.012 72);
+  --aitu-accent: oklch(75.5% 0.115 225);
+  --aitu-accent-hover: oklch(82.0% 0.105 224);
+  --bs-body-bg-rgb: 19, 18, 16;
+  --bs-secondary-bg-rgb: 36, 34, 31;
+  --bs-tertiary-bg-rgb: 28, 26, 24;
+}
+
+/* ==========================================================================
+   View Transitions API — Radial Reveal on Theme Switch
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+/* Fallback smooth transition when View Transitions API is unavailable */
+:root[data-aitu-animating="1"],
+:root[data-aitu-animating="1"] body,
+:root[data-aitu-animating="1"] nav.navbar,
+:root[data-aitu-animating="1"] #region-main,
+:root[data-aitu-animating="1"] .card,
+:root[data-aitu-animating="1"] .block,
+:root[data-aitu-animating="1"] .forumpost,
+:root[data-aitu-animating="1"] .coursebox,
+:root[data-aitu-animating="1"] .dropdown-menu,
+:root[data-aitu-animating="1"] .popover-region-container,
+:root[data-aitu-animating="1"] .form-control,
+:root[data-aitu-animating="1"] .btn {
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}

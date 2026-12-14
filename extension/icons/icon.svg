@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a2433"/>
+      <stop offset="100%" stop-color="#0d1118"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="42" y1="36" x2="84" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="7.5" y="7.5" width="113" height="113" rx="26.5" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+  <!-- Stylized AITU-inspired segmented orbital arc -->
+  <path d="M101 64a37 37 0 1 1-16.5-30.8" stroke="url(#ring)" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M95.5 29a45 45 0 0 1 13.5 22" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.48"/>
+  <!-- Centered crescent moon with clean margin from ring -->
+  <path d="M68 44a21 21 0 1 0 16.5 34A18.5 18.5 0 0 1 68 44Z" fill="url(#moon)"/>
+  <!-- Subtle cyan accent node -->
+  <circle cx="88.5" cy="40.5" r="4.5" fill="#38bdf8"/>
+</svg>

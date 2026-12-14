@@ -1,0 +1,1435 @@
+/* ==========================================================================
+   AITU LMS Natural Dark Theme — Audited for Moodle 5 Classic + Bootstrap 5.3
+   Strictly scoped to :root[data-aitu-theme="dark"] so Light Mode stays 100%
+   identical to the original lms.astanait.edu.kz.
+   ========================================================================== */
+
+:root[data-aitu-theme="dark"] {
+  background-color: var(--aitu-bg-canvas);
+  scrollbar-color: var(--aitu-bg-active) var(--aitu-bg-canvas);
+  scrollbar-width: thin;
+
+  /* ------------------------------------------------------------------------
+     1. Base Document, Canvas, Typography & Links
+     ------------------------------------------------------------------------ */
+  & body,
+  & #page-wrapper,
+  & #page,
+  & #page-my-index {
+    background-color: var(--aitu-bg-canvas) !important;
+    color: var(--aitu-fg-primary);
+  }
+
+  & ::selection {
+    background-color: oklch(56.5% 0.145 236 / 0.42);
+    color: var(--aitu-fg-emphasis);
+  }
+
+  & h1, & h2, & h3, & h4, & h5, & h6,
+  & .h1, & .h2, & .h3, & .h4, & .h5, & .h6 {
+    color: var(--aitu-fg-emphasis);
+  }
+
+  & a {
+    color: var(--aitu-accent);
+  }
+
+  & a:hover,
+  & a:focus {
+    color: var(--aitu-accent-hover);
+  }
+
+  & .aalink.focus,
+  & a.focus.autolink,
+  & .aalink:focus,
+  & a.autolink:focus,
+  & a:not([class]):focus-visible,
+  & .btn:focus-visible,
+  & button:focus-visible {
+    outline: 2px solid var(--aitu-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px var(--aitu-focus-ring);
+    background-color: transparent;
+  }
+
+  & hr {
+    border-color: var(--aitu-border-default);
+    opacity: 1;
+  }
+
+  & pre,
+  & code,
+  & kbd {
+    background-color: var(--aitu-bg-recessed);
+    border-color: var(--aitu-border-subtle);
+  }
+
+  & pre {
+    color: var(--aitu-fg-primary);
+    border: 1px solid var(--aitu-border-subtle);
+    border-radius: 0.4rem;
+    padding: 0.75rem 1rem;
+  }
+
+  & code {
+    color: var(--bs-code-color);
+    padding: 0.12em 0.35em;
+    border-radius: 0.25rem;
+  }
+
+  & pre code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+  }
+
+  & blockquote {
+    border-left: 3px solid var(--aitu-accent-border);
+    padding-left: 1rem;
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .dimmed,
+  & .dimmed_text,
+  & .text-muted,
+  & .small.text-muted {
+    color: var(--aitu-fg-muted) !important;
+  }
+
+  /* Override Bootstrap light-only utility classes cleanly */
+  & .bg-white,
+  & .bg-light,
+  & .bg-body {
+    background-color: var(--aitu-bg-surface) !important;
+  }
+
+  & .bg-body-tertiary,
+  & .bg-body-secondary {
+    background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  & .text-dark,
+  & .text-black,
+  & .text-body {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .text-black-50 {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .border,
+  & .border-top,
+  & .border-bottom,
+  & .border-start,
+  & .border-end,
+  & .border-light {
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  /* Custom scrollbars across Moodle panels */
+  & * {
+    scrollbar-color: var(--aitu-bg-active) transparent;
+  }
+
+  & ::-webkit-scrollbar-track {
+    background: var(--aitu-bg-canvas) !important;
+  }
+
+  & ::-webkit-scrollbar-thumb {
+    background: var(--aitu-bg-active) !important;
+    border-radius: 999px;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Fixed Top Navbar (Glassmorphic Translucent Surface)
+     ------------------------------------------------------------------------ */
+  & .navbar.fixed-top,
+  & .navbar-bootswatch {
+    background-color: var(--aitu-bg-navbar) !important;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--aitu-border-subtle) !important;
+    box-shadow: 0 1px 12px oklch(0% 0 0 / 0.30);
+    color: var(--aitu-fg-primary);
+  }
+
+  & .navbar-bootswatch .navbar-brand,
+  & .navbar-bootswatch .nav-link,
+  & .primary-navigation .navigation .nav-link {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .navbar-bootswatch .nav-link:hover,
+  & .navbar-bootswatch .nav-link:focus,
+  & .primary-navigation .navigation .nav-link:hover {
+    color: var(--aitu-fg-emphasis) !important;
+    background-color: var(--aitu-bg-hover);
+    border-radius: 0.375rem;
+  }
+
+  /* AITU Logo color-preserving luminance lift (turns #505050 gray arcs to
+     crisp silver while keeping AITU cyan-blue vibrant!) */
+  & .navbar-brand .logo,
+  & img[src*="logo%20AITU"],
+  & img[src*="logo AITU"] {
+    filter: url("#aitu-logo-dark-filter") drop-shadow(0 1px 2px oklch(0% 0 0 / 0.35));
+  }
+
+  & .navbar.fixed-top .divider,
+  & .tertiary-navigation .navitem-divider {
+    background-color: var(--aitu-border-default) !important;
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  & .usermenu .userbutton .usertext {
+    color: var(--aitu-fg-primary);
+  }
+
+  & .userinitials {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-accent-hover) !important;
+    border: 1px solid var(--aitu-accent-border);
+    font-weight: 600;
+  }
+
+  & .userloggedinas .usermenu .userbutton .avatars .avatar.current .userinitials.size-35 {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-strong) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Notifications Popover & Messaging Drawer
+     ------------------------------------------------------------------------ */
+  & .popover-region-container {
+    background-color: var(--aitu-bg-elevated) !important;
+    border: 1px solid var(--aitu-border-default) !important;
+    box-shadow: var(--aitu-shadow-lg) !important;
+    border-radius: 0.625rem;
+    color: var(--aitu-fg-primary);
+    overflow: hidden;
+  }
+
+  & .popover-region-header-container,
+  & .popover-region-footer-container {
+    background-color: var(--aitu-bg-surface);
+    border-color: var(--aitu-border-subtle) !important;
+    color: var(--aitu-fg-emphasis);
+  }
+
+  & .popover-region-content-container {
+    background-color: var(--aitu-bg-elevated);
+  }
+
+  & .popover-region-toggle .icon,
+  & .popover-region-header-actions .icon {
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .popover-region-toggle:hover .icon,
+  & .popover-region-header-actions .btn:hover .icon {
+    color: var(--aitu-fg-emphasis);
+  }
+
+  & .content-item-container {
+    background-color: transparent;
+    border-bottom: 1px solid var(--aitu-border-subtle);
+    color: var(--aitu-fg-primary);
+  }
+
+  & .content-item-container:hover {
+    background-color: var(--aitu-bg-hover);
+  }
+
+  & .content-item-container.unread {
+    background-color: color-mix(in oklch, var(--aitu-accent-subtle) 65%, var(--aitu-bg-elevated)) !important;
+  }
+
+  & .popover-region-container .empty-message {
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .popover-region-footer-container:hover {
+    background-color: var(--aitu-bg-hover);
+  }
+
+  & .message-app {
+    background-color: var(--aitu-bg-surface) !important;
+    color: var(--aitu-fg-primary);
+  }
+
+  & .message-app .message.send {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  & .message-app .message.send .time {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .message-app .message.received {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .message-app .message.received .time,
+  & .message-app .day {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Page Header, Breadcrumbs, Secondary & More Navigation
+     ------------------------------------------------------------------------ */
+  & #page-header .card {
+    background-color: var(--aitu-bg-surface);
+    border: 1px solid var(--aitu-border-subtle);
+    box-shadow: var(--aitu-shadow-sm);
+    border-radius: 0.625rem;
+  }
+
+  & .breadcrumb {
+    --bs-breadcrumb-divider-color: var(--aitu-fg-muted);
+    --bs-breadcrumb-item-active-color: var(--aitu-fg-secondary);
+  }
+
+  & .breadcrumb-item,
+  & .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .secondary-navigation .navigation,
+  & .moremenu .nav-tabs {
+    background-color: var(--aitu-bg-surface) !important;
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .moremenu .nav-link {
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .moremenu .nav-link:hover,
+  & .moremenu .nav-link:focus {
+    background-color: var(--aitu-bg-hover) !important;
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  & .moremenu .nav-link.active,
+  & .moremenu .nav-link.active:focus,
+  & .moremenu .nav-link.active:hover {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-accent) !important;
+    border-bottom-color: var(--aitu-accent) !important;
+  }
+
+  & .moremenu .dropdownmoremenu > .dropdown-menu .dropdown-menu .dropdown-item {
+    background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Main Content Region, Cards, Classic Side Blocks & Drawers
+     ------------------------------------------------------------------------ */
+  & #region-main,
+  & #page.drawers .main-inner {
+    background-color: var(--aitu-bg-surface) !important;
+    border: 1px solid var(--aitu-border-subtle);
+    border-radius: 0.625rem;
+    box-shadow: var(--aitu-shadow-sm);
+    color: var(--aitu-fg-primary);
+  }
+
+  & .pagelayout-mydashboard #region-main,
+  & .pagelayout-login #region-main,
+  & .pagelayout-login #region-main-box {
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  & .region_main_settings_menu_proxy {
+    background-color: transparent !important;
+  }
+
+  & .card {
+    --bs-card-bg: var(--aitu-bg-surface);
+    --bs-card-cap-bg: var(--aitu-bg-elevated);
+    --bs-card-border-color: var(--aitu-border-subtle);
+    --bs-card-color: var(--aitu-fg-primary);
+    background-color: var(--aitu-bg-surface);
+    border-color: var(--aitu-border-subtle);
+    color: var(--aitu-fg-primary);
+    border-radius: 0.625rem;
+  }
+
+  & .block,
+  & section.block.card {
+    background-color: var(--aitu-bg-surface) !important;
+    border: 1px solid var(--aitu-border-subtle) !important;
+    box-shadow: var(--aitu-shadow-sm);
+  }
+
+  & .block .card-title {
+    color: var(--aitu-fg-emphasis);
+    font-weight: 600;
+  }
+
+  & .block .block-controls .dropdown-toggle,
+  & .block .block-cards span.categoryname,
+  & .block .block-cards .btn-link,
+  & .block_recentlyaccesseditems a.card small,
+  & .block_recentlyaccesseditems a.card .small {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .block .block-cards .course-summaryitem {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .block-add,
+  & .block-add:hover {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-accent) !important;
+    border-color: var(--aitu-accent-border) !important;
+  }
+
+  /* Navigation block tree */
+  & .block_navigation .block_tree .tree_item,
+  & .block_settings .block_tree .tree_item {
+    border-radius: 0.375rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    transition: background-color 140ms ease;
+  }
+
+  & .block_navigation .block_tree .tree_item:hover,
+  & .block_settings .block_tree .tree_item:hover {
+    background-color: var(--aitu-bg-hover);
+  }
+
+  & .block_navigation .block_tree .active_tree_node > a,
+  & .block_navigation .block_tree .active_tree_node {
+    color: var(--aitu-fg-emphasis);
+    font-weight: 600;
+  }
+
+  /* Latest announcements sidebar list */
+  & .block_news_items .unlist li.post {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--aitu-border-subtle);
+  }
+
+  & .block_news_items .unlist li.post:last-child {
+    border-bottom: 0;
+  }
+
+  & .block_news_items .unlist li.post .date,
+  & .block_news_items .unlist li.post .name {
+    color: var(--aitu-fg-secondary);
+    font-size: 0.82rem;
+  }
+
+  /* Drawers & Course Index */
+  & [data-region="drawer"],
+  & .drawer,
+  & .drawer-md,
+  & .drawer-sm {
+    background-color: var(--aitu-bg-surface) !important;
+    border-color: var(--aitu-border-subtle) !important;
+    color: var(--aitu-fg-primary);
+  }
+
+  & .drawer-toggles .drawer-toggler .btn {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+    border: 1px solid var(--aitu-border-default) !important;
+  }
+
+  & .drawer-toggles .drawer-toggler .btn:hover {
+    background-color: var(--aitu-bg-hover) !important;
+  }
+
+  & .courseindex .courseindex-item.active {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-accent-hover) !important;
+  }
+
+  & .courseindex .courseindex-item.dragging,
+  & .courseindex .courseindex-section.dragging {
+    background-color: var(--aitu-accent-subtle) !important;
+  }
+
+  & .courseindex .courseindex-item:hover,
+  & .courseindex .courseindex-item:focus,
+  & .courseindex .courseindex-item:hover .courseindex-link,
+  & .courseindex .courseindex-item:hover .courseindex-chevron,
+  & .courseindex .courseindex-item .courseindex-link:hover,
+  & .courseindex .courseindex-item .courseindex-link:focus,
+  & .drawerheader .drawerheading #courseindexdrawerheading .courseindex-link:hover {
+    color: var(--aitu-fg-emphasis) !important;
+    background-color: var(--aitu-bg-hover);
+  }
+
+  & .courseindex .courseindex-item.pageitem .completioninfo img.icon {
+    background-color: transparent !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Forum Posts, Announcements & MS Word Pasted Content
+     ------------------------------------------------------------------------ */
+  & .forumpost {
+    background-color: var(--aitu-bg-elevated) !important;
+    border: 1px solid var(--aitu-border-default) !important;
+    border-radius: 0.625rem;
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+    color: var(--aitu-fg-primary);
+    box-shadow: var(--aitu-shadow-sm);
+  }
+
+  & .forumpost .header .mb-3,
+  & .forumpost time {
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .forumpost .post-content-container {
+    color: var(--aitu-fg-primary);
+    line-height: 1.62;
+  }
+
+  & .path-mod-forum .nested-v2-display-mode .badge-light,
+  & .path-mod-forum.nested-v2-display-mode .badge-light,
+  & .path-mod-forum .nested-v2-display-mode .rating-aggregate-container,
+  & .path-mod-forum.nested-v2-display-mode .rating-aggregate-container {
+    background-color: var(--aitu-bg-hover) !important;
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .path-mod-forum .subscriptionmode,
+  & .path-mod-forum .activesetting {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  /* MS Word pasted tables & runtime-tagged inline styles */
+  & table.MsoTableGrid,
+  & .post-content-container table {
+    border-color: var(--aitu-border-strong) !important;
+    color: var(--aitu-fg-primary);
+  }
+
+  & table.MsoTableGrid td,
+  & table.MsoTableGrid th,
+  & .post-content-container table td,
+  & .post-content-container table th {
+    border-color: var(--aitu-border-strong) !important;
+    padding: 0.45rem 0.65rem !important;
+  }
+
+  & [data-aitu-fix-fg="1"] {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & [data-aitu-fix-bg="1"] {
+    background-color: transparent !important;
+  }
+
+  & [data-aitu-fix-bg="surface"] {
+    background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Courses List, Course Sections, Activities & Modchooser
+     ------------------------------------------------------------------------ */
+  & #frontpage-available-course-list .coursebox,
+  & #frontpage-course-list .coursebox,
+  & .course-search-result .coursebox {
+    background-color: var(--aitu-bg-elevated);
+    border: 1px solid var(--aitu-border-subtle) !important;
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem !important;
+    margin-bottom: 0.65rem !important;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  & #frontpage-available-course-list .coursebox:hover,
+  & #frontpage-course-list .coursebox:hover,
+  & .course-search-result .coursebox:hover {
+    background-color: var(--aitu-bg-hover);
+    border-color: var(--aitu-border-strong) !important;
+  }
+
+  & .coursebox .teachers {
+    color: var(--aitu-fg-secondary);
+    margin-bottom: 0;
+  }
+
+  & .coursebox .teachers .fw-bold {
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .course-section .section-item {
+    border-color: var(--aitu-border-subtle);
+  }
+
+  & .course-section .sectionname > a {
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  & .course-section.hidden .section-item,
+  & .course-section.orphaned .section-item,
+  & .activity-item.hiddenactivity {
+    background-color: var(--aitu-bg-recessed) !important;
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .activity-item {
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .activity-item:not(.activityinline):hover {
+    background-color: color-mix(in oklch, var(--aitu-bg-elevated) 75%, transparent);
+  }
+
+  & .activity-item .activity-dates,
+  & .activity-item .activity-completion .completion-dialog,
+  & .activity-item .activity-completion .completion-dialog .editcompletion a,
+  & .path-mod .activity-dates .date-item {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .path-mod .activity-details:not(:empty) {
+    background-color: var(--aitu-bg-elevated) !important;
+    border: 1px solid var(--aitu-border-subtle);
+    border-radius: 0.5rem;
+  }
+
+  & .path-mod .automatic-completion-conditions .badge.badge-light,
+  & .course-section .availabilityinfo {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+    border: 1px solid var(--aitu-border-subtle);
+  }
+
+  & .course-section .availabilityinfo .editavailability a:hover,
+  & .activity-item .activity-completion .completion-dialog .editcompletion a:hover {
+    background-color: var(--aitu-bg-hover) !important;
+  }
+
+  & .course-section .section-summary-activities .icon,
+  & .course-section .section_goto .icon,
+  & .btn-icon.icons-collapse-expand,
+  & .btn-add-content {
+    color: var(--aitu-accent) !important;
+  }
+
+  & .btn-icon.icons-collapse-expand,
+  & .course-content .divider .btn.add-content {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-accent-hover) !important;
+  }
+
+  & .btn-add-content {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  & .btn-add-content:hover,
+  & .btn-add-content:focus {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-accent-hover) !important;
+  }
+
+  & .defaultactivitycompletion-item a,
+  & #course-category-listings .listitem > div .without-actions {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & #course-category-listings .listitem.highlight,
+  & #course-category-listings.columns-3,
+  & #course-category-listings.columns-3 #category-listing > div,
+  & #course-category-listings.columns-3 #course-listing > div {
+    background-color: var(--aitu-bg-surface) !important;
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .modchoosernav {
+    background-color: var(--aitu-bg-surface) !important;
+  }
+
+  & .modchoosernav .nav-link:not(.active):hover,
+  & .modchoosercontent .optionscontainer .option:not(.selected):hover {
+    background-color: var(--aitu-bg-hover) !important;
+  }
+
+  & .modchoosercontent .optionscontainer .option.selected {
+    background-color: var(--aitu-accent-subtle) !important;
+  }
+
+  & .modchooser .optionsummary {
+    background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Quizzes, Questions, Assignments & Gradebook
+     ------------------------------------------------------------------------ */
+  & .que .info {
+    background-color: var(--aitu-bg-elevated) !important;
+    border: 1px solid var(--aitu-border-default) !important;
+    border-radius: 0.5rem;
+    color: var(--aitu-fg-primary);
+  }
+
+  & .que .formulation {
+    background-color: color-mix(in oklch, var(--aitu-info-bg) 78%, var(--aitu-bg-elevated)) !important;
+    border: 1px solid var(--aitu-info-border) !important;
+    border-radius: 0.5rem;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .que .outcome {
+    background-color: var(--aitu-warning-bg) !important;
+    border: 1px solid var(--aitu-warning-border) !important;
+    border-radius: 0.5rem;
+    color: var(--aitu-warning-fg) !important;
+  }
+
+  & .que .comment {
+    background-color: var(--aitu-success-bg) !important;
+    border: 1px solid var(--aitu-success-border) !important;
+    border-radius: 0.5rem;
+    color: var(--aitu-success-fg) !important;
+  }
+
+  & .que .outcome a,
+  & .que .comment a {
+    color: var(--aitu-accent-hover) !important;
+  }
+
+  & .que .correctness.partiallycorrect {
+    background-color: var(--aitu-warning-bg) !important;
+    color: var(--aitu-warning-fg) !important;
+    border: 1px solid var(--aitu-warning-border);
+  }
+
+  & .que .validationerror {
+    color: var(--aitu-danger-fg) !important;
+  }
+
+  & #attemptsform .icon.text-success,
+  & .formulation .answer .icon.text-success {
+    color: var(--aitu-success-fg) !important;
+  }
+
+  & #attemptsform .icon.text-danger,
+  & .formulation .answer .icon.text-danger {
+    color: var(--aitu-danger-fg) !important;
+  }
+
+  & #page-mod-quiz-attempt .mod_quiz-blocked_question_warning .que .formulation,
+  & #page-mod-quiz-review .mod_quiz-blocked_question_warning .que .formulation {
+    background: var(--aitu-bg-recessed) !important;
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  /* Quiz navigation block buttons */
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-default) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock span.qnbutton {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.thispage .thispageholder {
+    border-color: var(--aitu-accent) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.correct,
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.correct .trafficlight {
+    background-color: var(--aitu-success-bg) !important;
+    color: var(--aitu-success-fg) !important;
+    border-color: var(--aitu-success-border) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.incorrect,
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.incorrect .trafficlight {
+    background-color: var(--aitu-danger-bg) !important;
+    color: var(--aitu-danger-fg) !important;
+    border-color: var(--aitu-danger-border) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.partiallycorrect,
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.partiallycorrect .trafficlight {
+    background-color: var(--aitu-warning-bg) !important;
+    color: var(--aitu-warning-fg) !important;
+    border-color: var(--aitu-warning-border) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.complete .trafficlight,
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.answersaved .trafficlight {
+    background-color: var(--aitu-accent-subtle) !important;
+  }
+
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.blocked,
+  & .path-mod-quiz #mod_quiz_navblock .qnbutton.blocked .trafficlight {
+    background-color: var(--aitu-bg-recessed) !important;
+    color: var(--aitu-fg-muted) !important;
+  }
+
+  /* Quiz countdown timer & urgency states */
+  & #quiz-timer-wrapper #quiz-timer {
+    background-color: var(--aitu-bg-elevated) !important;
+    border: 1px solid var(--aitu-border-strong) !important;
+    color: var(--aitu-fg-emphasis) !important;
+    border-radius: 0.5rem;
+    box-shadow: var(--aitu-shadow-md);
+  }
+
+  & #quiz-timer-wrapper #quiz-timer[class*="timeleft"] {
+    background-color: var(--aitu-danger-bg) !important;
+    border-color: var(--aitu-danger-border) !important;
+    color: var(--aitu-danger-fg) !important;
+  }
+
+  /* Quiz editor & Question bank */
+  & #qtypechoicecontainer,
+  & #qtypechoicecontainer.yui-panel .hd,
+  & #chooseqtype .selected,
+  & #chooseqtype .instruction,
+  & #chooseqtype .qtypesummary,
+  & table.question-bank-table,
+  & #page-mod-quiz-edit div.question div.content div.questioncontrols,
+  & #page-mod-quiz-edit div.question div.content div.points,
+  & #page-mod-quiz-edit div.quizpage .pagecontent .pagestatus,
+  & #page-mod-quiz-edit div.editq div.question div.content {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  & #page-mod-quiz-edit .questionbankwindow div.header,
+  & #page-mod-quiz-edit .questionbankwindow div.header .title {
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  /* Assignment submission statuses & Rubrics */
+  & .path-mod-assign td.submissionstatussubmitted,
+  & .path-mod-assign div.submissionstatussubmitted,
+  & .path-mod-assign td.earlysubmission,
+  & .path-mod-assign div.earlysubmission,
+  & .path-mod-assign td.submissiongraded,
+  & .path-mod-assign div.submissiongraded {
+    background-color: var(--aitu-success-bg) !important;
+    color: var(--aitu-success-fg) !important;
+  }
+
+  & .path-mod-assign td.latesubmission,
+  & .path-mod-assign div.latesubmission,
+  & .path-mod-assign td.overdue,
+  & .path-mod-assign div.overdue {
+    background-color: var(--aitu-danger-bg) !important;
+    color: var(--aitu-danger-fg) !important;
+  }
+
+  & .path-mod-assign td.submissionnotgraded,
+  & .path-mod-assign div.submissionnotgraded,
+  & .path-mod-assign td.submissionstatus {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .assignfeedback_editpdf_widget .label {
+    background-color: var(--aitu-info-bg) !important;
+    color: var(--aitu-info-fg) !important;
+  }
+
+  & .gradingform_rubric.evaluate .criterion .levels .level:hover,
+  & .gradingform_rubric.evaluate .criterion .levels .level.checked,
+  & .gradingform_rubric .criterion .level.checked {
+    background-color: var(--aitu-success-bg) !important;
+    color: var(--aitu-success-fg) !important;
+  }
+
+  & .gradingform_rubric .criterion .level.currentchecked {
+    background-color: var(--aitu-warning-bg) !important;
+    color: var(--aitu-warning-fg) !important;
+  }
+
+  & .gradingform_rubric .criterion .score {
+    color: var(--aitu-success-fg) !important;
+  }
+
+  /* Gradebook */
+  & .path-grade-edit-tree .gradetree-wrapper,
+  & .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr th,
+  & .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr td,
+  & .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr.category td,
+  & .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr.item td,
+  & .path-grade-report-grader .gradeparent .heading .cell,
+  & .path-grade-report-grader .gradeparent .cell.category,
+  & .path-grade-report-user .user-grade th,
+  & .path-grade-report-user .user-grade td {
+    background-color: var(--aitu-bg-surface) !important;
+    color: var(--aitu-fg-primary) !important;
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .path-grade-report-user .user-grade th.category,
+  & .path-grade-report-user .user-grade tr.category td,
+  & .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr.item.categoryitem td {
+    background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  & .path-grade-edit-tree .collapse-list .unlist .collapse-list-item .collapse-list-link,
+  & .path-grade-edit-tree .gradetree-wrapper .setup-grades.table tr.category td.column-name div a.toggle-category i,
+  & .path-grade-edit-tree .gradetree-wrapper .badge-light {
+    color: var(--aitu-fg-primary) !important;
+    background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  & .path-grade-report-grader .gradefail,
+  & .path-grade-report-user .gradefail {
+    color: var(--aitu-danger-fg) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Calendar & Mini-Calendar Event Categories
+     ------------------------------------------------------------------------ */
+  & .maincalendar .calendarmonth .clickable:hover,
+  & [data-blockregion]:not([data-blockregion="content"]) .block.block_calendar_month .maincalendar .calendartable.calendarmonth td.clickable:hover {
+    background-color: var(--aitu-bg-hover) !important;
+  }
+
+  & .maincalendar .calendartable td.today,
+  & .block .minicalendar td.today {
+    background-color: var(--aitu-accent-subtle) !important;
+    border-color: var(--aitu-accent-border) !important;
+  }
+
+  & .calendar_event_site,
+  & .maincalendar .calendarmonth ul li .calendar-circle.calendar_event_site,
+  & .block .minicalendar td.duration_global.duration_finish {
+    background-color: oklch(26.5% 0.055 150) !important;
+    color: oklch(84% 0.11 150) !important;
+  }
+
+  & .calendar_event_course,
+  & .maincalendar .calendarmonth ul li .calendar-circle.calendar_event_course,
+  & .block .minicalendar td.duration_course.duration_finish {
+    background-color: oklch(26.5% 0.055 38) !important;
+    color: oklch(84% 0.11 38) !important;
+  }
+
+  & .calendar_event_category,
+  & .maincalendar .calendarmonth ul li .calendar-circle.calendar_event_category,
+  & .block .minicalendar td.duration_category.duration_finish {
+    background-color: oklch(26.5% 0.055 315) !important;
+    color: oklch(84% 0.10 315) !important;
+  }
+
+  & .calendar_event_group,
+  & .maincalendar .calendarmonth ul li .calendar-circle.calendar_event_group,
+  & .block .minicalendar td.duration_group.duration_finish {
+    background-color: oklch(27.0% 0.055 85) !important;
+    color: oklch(86% 0.11 85) !important;
+  }
+
+  & .calendar_event_user,
+  & .maincalendar .calendarmonth ul li .calendar-circle.calendar_event_user,
+  & .block .minicalendar td.duration_user.duration_finish {
+    background-color: oklch(26.5% 0.050 220) !important;
+    color: oklch(84% 0.10 220) !important;
+  }
+
+  & .calendar_event_other,
+  & .maincalendar .calendarmonth ul li .calendar-circle.calendar_event_other,
+  & .block .minicalendar td.duration_other.duration_finish {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .calendar_event_category .commands a,
+  & .calendar_event_course .commands a,
+  & .calendar_event_site .commands a,
+  & .calendar_event_group .commands a,
+  & .calendar_event_user .commands a,
+  & .calendar_event_other .commands a,
+  & .block .minicalendar td a,
+  & .block .calendar_filters li span[class*="calendar_event_"] i {
+    color: var(--aitu-accent-hover) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Tables, Forms, Buttons, Dropdowns, Modals, Badges & Toasts
+     ------------------------------------------------------------------------ */
+  & .table,
+  & .generaltable {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--aitu-fg-primary);
+    --bs-table-striped-bg: oklch(100% 0 0 / 0.028);
+    --bs-table-striped-color: var(--aitu-fg-primary);
+    --bs-table-hover-bg: var(--aitu-bg-hover);
+    --bs-table-hover-color: var(--aitu-fg-emphasis);
+    --bs-table-border-color: var(--aitu-border-subtle);
+    color: var(--aitu-fg-primary);
+  }
+
+  & .table thead th,
+  & .generaltable thead th {
+    background-color: var(--aitu-bg-elevated);
+    color: var(--aitu-fg-emphasis);
+    border-bottom-color: var(--aitu-border-default);
+  }
+
+  & .form-control,
+  & .form-select,
+  & textarea,
+  & select,
+  & input[type="text"],
+  & input[type="password"],
+  & input[type="email"],
+  & input[type="search"],
+  & input[type="number"],
+  & input[type="url"] {
+    background-color: var(--aitu-bg-recessed);
+    color: var(--aitu-fg-primary);
+    border-color: var(--aitu-border-strong);
+  }
+
+  & .form-control:focus,
+  & .form-select:focus {
+    background-color: var(--aitu-bg-recessed);
+    color: var(--aitu-fg-emphasis);
+    border-color: var(--aitu-accent);
+    box-shadow: 0 0 0 0.22rem var(--aitu-focus-ring);
+  }
+
+  & .form-control::placeholder {
+    color: var(--aitu-fg-muted);
+  }
+
+  & .form-control:disabled,
+  & .form-control[readonly],
+  & .form-select:disabled,
+  & .custom-select:disabled {
+    background-color: var(--aitu-bg-surface) !important;
+    color: var(--aitu-fg-muted);
+  }
+
+  & .input-group-text,
+  & .simplesearchform .btn-submit {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-strong) !important;
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .simplesearchform .collapse.show,
+  & .simplesearchform .collapsing,
+  & .form-autocomplete-suggestions,
+  & .form-autocomplete-suggestions li.suggestions-heading,
+  & .form-autocomplete-downarrow .loading-icon {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-default) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .form-autocomplete-suggestions li,
+  & .form-autocomplete-downarrow {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .form-autocomplete-suggestions li:hover,
+  & .form-autocomplete-suggestions li[aria-selected="true"] {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  /* Buttons — fixes Moodle's hardcoded #fff .btn-secondary & .btn-light */
+  & .btn-primary {
+    --bs-btn-bg: var(--aitu-accent-solid);
+    --bs-btn-border-color: var(--aitu-accent-solid);
+    --bs-btn-hover-bg: var(--aitu-accent-solid-hover);
+    --bs-btn-hover-border-color: var(--aitu-accent-solid-hover);
+    --bs-btn-active-bg: var(--aitu-accent-solid);
+    --bs-btn-color: #ffffff;
+    --bs-btn-hover-color: #ffffff;
+  }
+
+  & .btn-secondary {
+    --bs-btn-bg: var(--aitu-bg-elevated);
+    --bs-btn-color: var(--aitu-fg-primary);
+    --bs-btn-border-color: var(--aitu-border-strong);
+    --bs-btn-hover-bg: var(--aitu-bg-hover);
+    --bs-btn-hover-color: var(--aitu-fg-emphasis);
+    --bs-btn-hover-border-color: var(--aitu-accent-border);
+    --bs-btn-active-bg: var(--aitu-bg-active);
+    --bs-btn-active-color: var(--aitu-fg-emphasis);
+    background: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-strong) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .btn-secondary:hover,
+  & .btn-secondary:focus {
+    background: var(--aitu-bg-hover) !important;
+    border-color: var(--aitu-accent-border) !important;
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  & .btn-light,
+  & .btn-outline-secondary {
+    --bs-btn-bg: var(--aitu-bg-elevated);
+    --bs-btn-color: var(--aitu-fg-primary);
+    --bs-btn-border-color: var(--aitu-border-default);
+    --bs-btn-hover-bg: var(--aitu-bg-hover);
+    --bs-btn-hover-color: var(--aitu-fg-emphasis);
+    --bs-btn-hover-border-color: var(--aitu-border-strong);
+  }
+
+  & .btn-link {
+    color: var(--aitu-accent);
+  }
+
+  & .btn-link:hover {
+    color: var(--aitu-accent-hover);
+  }
+
+  & .close,
+  & .close:hover {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  /* Dropdowns & Menus */
+  & .dropdown-menu {
+    --bs-dropdown-bg: var(--aitu-bg-elevated);
+    --bs-dropdown-color: var(--aitu-fg-primary);
+    --bs-dropdown-border-color: var(--aitu-border-default);
+    --bs-dropdown-divider-bg: var(--aitu-border-subtle);
+    --bs-dropdown-link-color: var(--aitu-fg-primary);
+    --bs-dropdown-link-hover-color: var(--aitu-fg-emphasis);
+    --bs-dropdown-link-hover-bg: var(--aitu-bg-hover);
+    --bs-dropdown-link-active-color: #ffffff;
+    --bs-dropdown-link-active-bg: var(--aitu-accent-solid);
+    box-shadow: var(--aitu-shadow-lg);
+    border-radius: 0.5rem;
+  }
+
+  & .dropdown-item a {
+    color: inherit !important;
+  }
+
+  /* Modals, Popovers, Tooltips, List Groups & Pagination */
+  & .modal-content {
+    --bs-modal-bg: var(--aitu-bg-surface);
+    --bs-modal-border-color: var(--aitu-border-default);
+    --bs-modal-header-border-color: var(--aitu-border-subtle);
+    --bs-modal-footer-border-color: var(--aitu-border-subtle);
+    box-shadow: var(--aitu-shadow-lg);
+  }
+
+  & .popover {
+    --bs-popover-bg: var(--aitu-bg-elevated);
+    --bs-popover-border-color: var(--aitu-border-default);
+    --bs-popover-header-bg: var(--aitu-bg-surface);
+    --bs-popover-body-color: var(--aitu-fg-primary);
+    box-shadow: var(--aitu-shadow-lg);
+  }
+
+  & .list-group-item {
+    --bs-list-group-bg: var(--aitu-bg-surface);
+    --bs-list-group-color: var(--aitu-fg-primary);
+    --bs-list-group-border-color: var(--aitu-border-subtle);
+    --bs-list-group-action-hover-bg: var(--aitu-bg-hover);
+    --bs-list-group-action-hover-color: var(--aitu-fg-emphasis);
+  }
+
+  & .page-link {
+    background-color: var(--aitu-bg-surface);
+    border-color: var(--aitu-border-default);
+    color: var(--aitu-accent);
+  }
+
+  & .page-link:hover {
+    background-color: var(--aitu-bg-hover);
+    color: var(--aitu-accent-hover);
+  }
+
+  & .page-item.disabled .page-link {
+    background-color: var(--aitu-bg-recessed);
+    color: var(--aitu-fg-muted);
+  }
+
+  & .badge-light,
+  & .badge-secondary {
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+    border: 1px solid var(--aitu-border-default);
+  }
+
+  & .badge-warning {
+    background-color: var(--aitu-warning-bg) !important;
+    color: var(--aitu-warning-fg) !important;
+    border: 1px solid var(--aitu-warning-border);
+  }
+
+  & .toast.toast-success,
+  & .toast.toast-success .toast-header {
+    background-color: var(--aitu-success-bg) !important;
+    color: var(--aitu-success-fg) !important;
+  }
+
+  & .toast.toast-danger,
+  & .toast.toast-danger .toast-header {
+    background-color: var(--aitu-danger-bg) !important;
+    color: var(--aitu-danger-fg) !important;
+  }
+
+  & .toast.toast-info,
+  & .toast.toast-info .toast-header {
+    background-color: var(--aitu-info-bg) !important;
+    color: var(--aitu-info-fg) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     11. File Picker, File Manager, YUI Dialogs, Atto & TinyMCE Editors
+     ------------------------------------------------------------------------ */
+  & .moodle-dialogue-base .moodle-dialogue-wrap {
+    background-color: var(--aitu-bg-surface) !important;
+    border: 1px solid var(--aitu-border-default) !important;
+    box-shadow: var(--aitu-shadow-lg) !important;
+    border-radius: 0.625rem;
+    color: var(--aitu-fg-primary);
+  }
+
+  & .moodle-dialogue-base .moodle-dialogue-wrap .moodle-dialogue-hd {
+    background: var(--aitu-bg-elevated) !important;
+    border-bottom: 1px solid var(--aitu-border-subtle) !important;
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  & .file-picker .fp-content,
+  & .fp-panel-button,
+  & .fp-iconview .fp-thumbnail:hover,
+  & .fp-iconview .fp-filename-field .fp-filename,
+  & .fp-select .fp-thumbnail,
+  & .filepicker-filelist .dndupload-target,
+  & .filemanager-container .dndupload-target,
+  & .filemanager .yui3-datatable-header,
+  & .filemanager .yui3-datatable-even .yui3-datatable-cell {
+    background: var(--aitu-bg-surface) !important;
+    background-color: var(--aitu-bg-surface) !important;
+    color: var(--aitu-fg-primary) !important;
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  & .file-picker .fp-list .fp-repo.active,
+  & .file-picker .ygtvfocus,
+  & .filemanager .ygtvfocus,
+  & .filemanager .yui3-datatable-odd .yui3-datatable-cell,
+  & .filemanager.fp-select .fp-reflist .fp-value {
+    background: var(--aitu-bg-elevated) !important;
+    background-color: var(--aitu-bg-elevated) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .fp-viewbar:not(.disabled) a.checked {
+    background-color: var(--aitu-accent-subtle) !important;
+    color: var(--aitu-accent-hover) !important;
+  }
+
+  /* Atto editor */
+  & .editor_atto_content_wrap {
+    background-color: var(--aitu-bg-recessed) !important;
+    color: var(--aitu-fg-primary) !important;
+    border-color: var(--aitu-border-strong) !important;
+  }
+
+  & div.editor_atto_toolbar {
+    background: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-strong) !important;
+  }
+
+  & div.editor_atto_toolbar div.atto_group,
+  & .atto_control .icon {
+    background: var(--aitu-bg-surface) !important;
+    border-color: var(--aitu-border-default) !important;
+  }
+
+  & div.editor_atto_toolbar button .icon {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .editor_atto_toolbar button:hover,
+  & .editor_atto_toolbar button:active,
+  & .editor_atto_toolbar button.highlight {
+    background-color: var(--aitu-bg-hover) !important;
+  }
+
+  /* TinyMCE 6/7 chrome (iframe inner document styled via content-enhancer.js) */
+  & .tox.tox-tinymce {
+    border-color: var(--aitu-border-strong) !important;
+  }
+
+  & .tox .tox-editor-header,
+  & .tox .tox-menubar,
+  & .tox .tox-toolbar,
+  & .tox .tox-toolbar__overflow,
+  & .tox .tox-toolbar__primary,
+  & .tox .tox-statusbar {
+    background: var(--aitu-bg-elevated) !important;
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-subtle) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .tox .tox-tbtn,
+  & .tox .tox-mbtn,
+  & .tox .tox-statusbar__path-item,
+  & .tox .tox-statusbar__wordcount {
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .tox .tox-tbtn svg {
+    fill: var(--aitu-fg-primary) !important;
+  }
+
+  & .tox .tox-tbtn:hover,
+  & .tox .tox-mbtn:hover,
+  & .tox .tox-tbtn--enabled {
+    background-color: var(--aitu-bg-hover) !important;
+  }
+
+  & .tox .tox-menu,
+  & .tox .tox-dialog,
+  & .tox .tox-dialog__header,
+  & .tox .tox-dialog__footer {
+    background-color: var(--aitu-bg-elevated) !important;
+    border-color: var(--aitu-border-default) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     12. Login Page (AITU Split-Screen Layout)
+     ------------------------------------------------------------------------ */
+  & body.pagelayout-login #page {
+    background-color: var(--aitu-bg-canvas) !important;
+  }
+
+  & body.pagelayout-login #page .login-layout-left {
+    position: relative;
+  }
+
+  & body.pagelayout-login #page .login-layout-left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, oklch(12% 0.02 248 / 0.45), oklch(12% 0.02 248 / 0.25));
+    pointer-events: none;
+  }
+
+  & .login-container {
+    background-color: var(--aitu-bg-surface);
+    border: 1px solid var(--aitu-border-subtle);
+    border-radius: 0.75rem;
+    box-shadow: var(--aitu-shadow-lg);
+    color: var(--aitu-fg-primary);
+  }
+
+  & .login-container .login-form .form-control,
+  & .login-container .login-form .form-control:hover,
+  & .login-container .login-form .form-control:focus {
+    background-color: var(--aitu-bg-recessed) !important;
+    color: var(--aitu-fg-emphasis) !important;
+    border-color: var(--aitu-border-strong);
+  }
+
+  & .login-container .login-form .form-control:focus {
+    border-color: var(--aitu-accent);
+    box-shadow: 0 0 0 0.22rem var(--aitu-focus-ring);
+  }
+
+  & .login-container .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn,
+  & .login-container .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn:hover,
+  & .login-container .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn:focus {
+    background-color: var(--aitu-bg-recessed) !important;
+    border-color: var(--aitu-border-strong) !important;
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .login-container .login-identityprovider-btn {
+    background-color: var(--aitu-bg-elevated) !important;
+    border: 1px solid var(--aitu-border-default) !important;
+    color: var(--aitu-fg-primary) !important;
+  }
+
+  & .login-container .login-identityprovider-btn:hover,
+  & .login-container .login-identityprovider-btn:focus {
+    background-color: var(--aitu-bg-hover) !important;
+    color: var(--aitu-fg-emphasis) !important;
+  }
+
+  & .login-container .login-separator,
+  & .login-container .login-cookiesnotice .btn-link:hover {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Icons, Avatars, Media & Footer
+     ------------------------------------------------------------------------ */
+  /* Invert ONLY Moodle monochrome silhouette icons (e.g. nav monologo) */
+  & img.icon[src*="/monologo"]:not(.activityicon) {
+    filter: invert(0.86) hue-rotate(180deg) contrast(1.05);
+  }
+
+  /* Soften bright default Moodle user placeholder avatars */
+  & img[src*="/u/f1"],
+  & img[src*="/u/f2"],
+  & img[src*="/u/f3"] {
+    filter: brightness(0.76) contrast(1.06);
+    background-color: var(--aitu-bg-elevated);
+  }
+
+  /* Gently attenuate bright white photos/diagrams inside posts (full on hover) */
+  & .post-content-container img:not(.icon):not(.emoticon),
+  & .course-content img:not(.icon):not(.activityicon):not(.userpicture) {
+    filter: brightness(0.92);
+    transition: filter 180ms ease;
+    border-radius: 0.375rem;
+  }
+
+  & .post-content-container img:not(.icon):not(.emoticon):hover,
+  & .course-content img:not(.icon):not(.activityicon):not(.userpicture):hover {
+    filter: brightness(1);
+  }
+
+  /* MathJax inherits crisp text color automatically */
+  & mjx-container {
+    color: var(--aitu-fg-emphasis);
+  }
+
+  /* Footer */
+  & #page-footer,
+  & #page-footer.footer-dark {
+    background-color: var(--aitu-bg-footer) !important;
+    border-top: 1px solid var(--aitu-border-subtle);
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & #page-footer a {
+    color: var(--aitu-accent);
+  }
+
+  & #page-footer a:hover {
+    color: var(--aitu-accent-hover);
+  }
+
+  & #page-footer .sitelink img {
+    opacity: 0.78;
+    transition: opacity 160ms ease;
+  }
+
+  & #page-footer .sitelink img:hover {
+    opacity: 1;
+  }
+}

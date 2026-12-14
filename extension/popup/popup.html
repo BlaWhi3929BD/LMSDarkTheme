@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AITU LMS Dark Theme</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon-48.png" width="32" height="32" alt="" />
+        <div class="brand-meta">
+          <h1 class="brand-title">AITU LMS</h1>
+          <span class="brand-domain">lms.astanait.edu.kz</span>
+        </div>
+      </div>
+      <span id="status-badge" class="status-badge" data-state="idle">Активно</span>
+    </header>
+
+    <section id="permission-banner" class="permission-banner" hidden>
+      <p class="permission-text">Расширению нужен доступ к <strong>lms.astanait.edu.kz</strong> для применения темы.</p>
+      <button id="grant-permission-btn" type="button" class="grant-btn">Разрешить доступ</button>
+    </section>
+
+    <section class="section" aria-labelledby="mode-heading">
+      <h2 id="mode-heading" class="section-title">Режим оформления</h2>
+      <div class="segmented" role="radiogroup" aria-label="Режим оформления">
+        <button type="button" class="seg-btn" data-mode="dark" role="radio" aria-checked="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span>Тёмная</span>
+        </button>
+        <button type="button" class="seg-btn" data-mode="light" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4.2"/>
+            <line x1="12" y1="19.8" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="6.49" y2="6.49"/>
+            <line x1="17.51" y1="17.51" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="4.2" y2="12"/>
+            <line x1="19.8" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="6.49" y2="17.51"/>
+            <line x1="17.51" y1="6.49" x2="19.07" y2="4.93"/>
+          </svg>
+          <span>Светлая</span>
+        </button>
+        <button type="button" class="seg-btn" data-mode="system" role="radio" aria-checked="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>Система</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="palette-section" class="section" aria-labelledby="palette-heading">
+      <h2 id="palette-heading" class="section-title">Оттенок тёмной темы</h2>
+      <div class="palette-grid" role="radiogroup" aria-label="Оттенок тёмной темы">
+        <button type="button" class="palette-card" data-palette="slate" role="radio" aria-checked="true">
+          <span class="swatch swatch-slate" aria-hidden="true">
+            <span class="swatch-dot"></span>
+          </span>
+          <span class="palette-name">Slate</span>
+          <span class="palette-desc">Баланс</span>
+        </button>
+        <button type="button" class="palette-card" data-palette="oled" role="radio" aria-checked="false">
+          <span class="swatch swatch-oled" aria-hidden="true">
+            <span class="swatch-dot"></span>
+          </span>
+          <span class="palette-name">OLED</span>
+          <span class="palette-desc">Глубокий</span>
+        </button>
+        <button type="button" class="palette-card" data-palette="warm" role="radio" aria-checked="false">
+          <span class="swatch swatch-warm" aria-hidden="true">
+            <span class="swatch-dot"></span>
+          </span>
+          <span class="palette-name">Warm</span>
+          <span class="palette-desc">Тёплый</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <label class="toggle-row" for="smooth-toggle">
+        <span class="toggle-copy">
+          <span class="toggle-title">Плавная анимация перехода</span>
+          <span class="toggle-sub">Радиальное переключение View Transition</span>
+        </span>
+        <input id="smooth-toggle" type="checkbox" class="toggle-input" checked />
+        <span class="toggle-track" aria-hidden="true">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <span class="shortcut-hint">
+        Клавиши: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>
+      </span>
+      <a id="open-lms-link" class="open-link" href="https://lms.astanait.edu.kz/" target="_blank" rel="noopener noreferrer">
+        Открыть LMS ↗
+      </a>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

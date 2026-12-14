@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "AITU LMS Dark Theme",
+  "short_name": "AITU Dark",
+  "version": "1.0.0",
+  "description": "Естественная тёмная тема и встроенный переключатель светлой/тёмной темы для lms.astanait.edu.kz.",
+  "author": "AITU LMS Dark Theme Contributors",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "aitu-lms-dark@astanait.local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://lms.astanait.edu.kz/*"
+  ],
+  "action": {
+    "default_title": "AITU LMS — Переключатель темы",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lms.astanait.edu.kz/*"
+      ],
+      "css": [
+        "styles/tokens.css",
+        "styles/dark-theme.css"
+      ],
+      "js": [
+        "scripts/early-theme.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://lms.astanait.edu.kz/*"
+      ],
+      "js": [
+        "scripts/switcher.js",
+        "scripts/content-enhancer.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
