@@ -1,5 +1,5 @@
-# Local reference HTML dump (contains personal data & sesskey)
-Home _ frontpage.html
+# Local reference HTML dumps (contain personal data & sesskey)
+/*.html
 
 # Build artifacts
 dist/

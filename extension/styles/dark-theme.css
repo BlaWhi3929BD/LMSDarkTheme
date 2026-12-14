@@ -54,6 +54,7 @@
 
   & hr {
     border-color: var(--aitu-border-default);
+    border-top-color: var(--aitu-border-default);
     opacity: 1;
   }
 
@@ -567,11 +568,48 @@
   }
 
   & .course-section .section-item {
-    border-color: var(--aitu-border-subtle);
+    border-color: var(--aitu-border-subtle) !important;
+  }
+
+  & .course-section .section-summary-activities + .section,
+  & body:not(.editing) .activity-item,
+  & body:not(.editing) .single-section > ul > .course-section .section-item .activity:last-child,
+  & body:not(.editing) .activity.subsection .section-item .course-content-item-content,
+  & body:not(.editing) .activity.subsection .section-item .course-section-header {
+    border-color: var(--aitu-border-subtle) !important;
   }
 
   & .course-section .sectionname > a {
     color: var(--aitu-fg-emphasis) !important;
+  }
+
+  /* Resource file-type badges (PDF, DOCX, PPTX, etc.) — fixes Moodle's hardcoded
+     --bs-badge-color: #1d2125 on .activitybadge.badge-none */
+  & .activity-item .activity-name-area .activitybadge.badge-none,
+  & .activity-item .activity-name-area .activitybadge:not([class*="bg-"]):not([class*="alert-"]) {
+    --bs-badge-color: var(--aitu-fg-secondary);
+    color: var(--aitu-fg-secondary) !important;
+    background-color: var(--aitu-bg-elevated);
+    border: 1px solid var(--aitu-border-default);
+    border-radius: 0.3rem;
+    padding: 0.14em 0.5em !important;
+    margin-left: 0.45rem;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    vertical-align: middle;
+  }
+
+  & .resourcelinkdetails {
+    color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .activity-item .activity-afterlink,
+  & .activity-item .activity-altcontent.activity-description,
+  & .activity-item .activity-groupmode-info,
+  & .path-mod .activity-description.has-automatic-completion {
+    border-color: var(--aitu-border-subtle) !important;
   }
 
   & .course-section.hidden .section-item,
@@ -592,8 +630,20 @@
   & .activity-item .activity-dates,
   & .activity-item .activity-completion .completion-dialog,
   & .activity-item .activity-completion .completion-dialog .editcompletion a,
-  & .path-mod .activity-dates .date-item {
+  & .path-mod .activity-dates .date-item,
+  & .block .block-cards .progress-text,
+  & .notification-area .content-area .header .timestamp {
     color: var(--aitu-fg-secondary) !important;
+  }
+
+  & .path-mod .automatic-completion-conditions li:has(.automatic-completion-is-complete),
+  & .courseindex .courseindex-item .completioninfo.completion_complete {
+    color: var(--aitu-success-fg) !important;
+  }
+
+  & .path-mod .automatic-completion-conditions li:has(.automatic-completion-is-failed),
+  & .courseindex .courseindex-item .completioninfo.completion_fail {
+    color: var(--aitu-danger-fg) !important;
   }
 
   & .path-mod .activity-details:not(:empty) {
@@ -652,7 +702,19 @@
   }
 
   & .modchoosernav {
+    --bs-nav-pills-link-active-bg: var(--aitu-accent-solid);
     background-color: var(--aitu-bg-surface) !important;
+  }
+
+  & .modchoosernav .nav-link {
+    --bs-nav-link-color: var(--aitu-fg-secondary);
+    --bs-nav-link-hover-color: var(--aitu-fg-emphasis);
+    color: var(--aitu-fg-secondary);
+  }
+
+  & .drawerheader .draweractions .btn {
+    --bs-btn-color: var(--aitu-fg-secondary);
+    --bs-btn-hover-color: var(--aitu-fg-emphasis);
   }
 
   & .modchoosernav .nav-link:not(.active):hover,
@@ -886,6 +948,11 @@
   & .path-grade-edit-tree .gradetree-wrapper .badge-light {
     color: var(--aitu-fg-primary) !important;
     background-color: var(--aitu-bg-elevated) !important;
+  }
+
+  & .path-grade-report-grader .gradepass,
+  & .path-grade-report-user .gradepass {
+    color: var(--aitu-success-fg) !important;
   }
 
   & .path-grade-report-grader .gradefail,
@@ -1161,16 +1228,35 @@
   }
 
   & .badge-light,
-  & .badge-secondary {
+  & .badge-secondary,
+  & .text-bg-light,
+  & .text-bg-secondary {
     background-color: var(--aitu-bg-elevated) !important;
     color: var(--aitu-fg-primary) !important;
     border: 1px solid var(--aitu-border-default);
   }
 
-  & .badge-warning {
+  & .badge-warning,
+  & .text-bg-warning {
     background-color: var(--aitu-warning-bg) !important;
     color: var(--aitu-warning-fg) !important;
     border: 1px solid var(--aitu-warning-border);
+  }
+
+  & .btn-subtle-secondary,
+  & .btn-subtle-light {
+    --bs-btn-hover-color: var(--aitu-fg-emphasis);
+    color: var(--aitu-fg-primary);
+  }
+
+  & .btn-subtle-warning {
+    --bs-btn-hover-color: var(--aitu-warning-fg);
+  }
+
+  & .toast.toast-warning,
+  & .toast.toast-warning .toast-header {
+    background-color: var(--aitu-warning-bg) !important;
+    color: var(--aitu-warning-fg) !important;
   }
 
   & .toast.toast-success,
